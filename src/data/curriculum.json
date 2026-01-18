@@ -1,0 +1,54 @@
+{
+    "tracks": [
+        {
+            "id": "english-biz",
+            "title": "English Business",
+            "lessons": [
+                {
+                    "id": "email-basics",
+                    "title": "Email Basics",
+                    "sentences": [
+                        {
+                            "id": "e1",
+                            "original": "I look forward to hearing from you.",
+                            "pronunciation": "아이 룩 포워드 투 히어링 프롬 유",
+                            "translation": "연락 기다리겠습니다."
+                        },
+                        {
+                            "id": "e2",
+                            "original": "Could you please clarify this point?",
+                            "pronunciation": "쿠드 유 플리즈 클레러파이 디스 포인트?",
+                            "translation": "이 점을 명확히 해 주시겠습니까?"
+                        }
+                    ]
+                }
+            ]
+        },
+        {
+            "id": "japanese-survival",
+            "title": "Japanese Survival",
+            "lessons": [
+                {
+                    "id": "convenience-store",
+                    "title": "Convenience Store",
+                    "sentences": [
+                        {
+                            "id": "j1",
+                            "original": "これをください。",
+                            "furigana": "<ruby>これ<rt></rt></ruby>を<ruby>くだ<rt></rt></ruby>さい",
+                            "pronunciation": "코레오 쿠다사이",
+                            "translation": "이거 주세요."
+                        },
+                        {
+                            "id": "j2",
+                            "original": "トイレはどこですか？",
+                            "furigana": "<ruby>トイレ<rt></rt></ruby>は<ruby>どこ<rt></rt></ruby>ですか？",
+                            "pronunciation": "토이레와 도코데스카?",
+                            "translation": "화장실은 어디인가요?"
+                        }
+                    ]
+                }
+            ]
+        }
+    ]
+}

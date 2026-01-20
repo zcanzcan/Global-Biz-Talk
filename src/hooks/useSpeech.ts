@@ -2,12 +2,13 @@ import { useState, useCallback, useEffect } from 'react';
 
 interface UseSpeechReturn {
     speak: (text: string, lang?: string) => void;
-    listen: () => void;
+    listen: (lang?: string) => void;
     stopListening: () => void;
     isListening: boolean;
     transcript: string;
     speaking: boolean;
     supported: boolean;
+    error: string | null;
 }
 
 export const useSpeech = (): UseSpeechReturn => {
@@ -15,10 +16,13 @@ export const useSpeech = (): UseSpeechReturn => {
     const [isListening, setIsListening] = useState(false);
     const [transcript, setTranscript] = useState('');
     const [speaking, setSpeaking] = useState(false);
+    const [error, setError] = useState<string | null>(null);
 
     useEffect(() => {
         if ('speechSynthesis' in window && ('webkitSpeechRecognition' in window || 'SpeechRecognition' in window)) {
             setSupported(true);
+        } else {
+            setError("Browser not supported");
         }
     }, []);
 
@@ -32,13 +36,16 @@ export const useSpeech = (): UseSpeechReturn => {
 
         utterance.onstart = () => setSpeaking(true);
         utterance.onend = () => setSpeaking(false);
+        utterance.onerror = (e) => console.error("TTS Error:", e);
 
         window.speechSynthesis.cancel(); // Stop overlap
         window.speechSynthesis.speak(utterance);
     }, [supported]);
 
-    const listen = useCallback(() => {
+    const listen = useCallback((lang = 'en-US') => {
         if (!supported) return;
+
+        setError(null);
 
         // Type definition hack for non-standard API
         const SpeechRecognition = (window as any).webkitSpeechRecognition || (window as any).SpeechRecognition;
@@ -46,7 +53,7 @@ export const useSpeech = (): UseSpeechReturn => {
 
         recognition.continuous = false; // Stop after one sentence
         recognition.interimResults = true;
-        recognition.lang = 'en-US'; // Default to English, better to parametrize later
+        recognition.lang = lang;
 
         recognition.onstart = () => {
             setIsListening(true);
@@ -59,11 +66,22 @@ export const useSpeech = (): UseSpeechReturn => {
             setTranscript(result);
         };
 
+        recognition.onerror = (event: any) => {
+            console.error("STT Error:", event.error);
+            setError(`Microphone Error: ${event.error}`);
+            setIsListening(false);
+        };
+
         recognition.onend = () => {
             setIsListening(false);
         };
 
-        recognition.start();
+        try {
+            recognition.start();
+        } catch (err: any) {
+            console.error("STT Start Error:", err);
+            setError("Failed to start microphone. Refresh page.");
+        }
     }, [supported]);
 
     const stopListening = () => {
@@ -71,5 +89,5 @@ export const useSpeech = (): UseSpeechReturn => {
         // Recognition stops auto in non-continuous mode
     };
 
-    return { speak, listen, stopListening, isListening, transcript, speaking, supported };
+    return { speak, listen, stopListening, isListening, transcript, speaking, supported, error };
 };

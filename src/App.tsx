@@ -8,16 +8,25 @@ import { calculateSimilarity } from './utils/scorer';
 import curriculum from './data/curriculum.json';
 
 function App() {
-  const { speak, listen, transcript, isListening } = useSpeech();
+  const { speak, listen, transcript, isListening, error: micError } = useSpeech();
   const { getFeedback, feedback, loading: aiLoading, error: aiError } = useGemini();
 
-  // Simple state to show one lesson demo
-  const [currentSentence] = useState(curriculum.tracks[1].lessons[0].sentences[0]);
+  // State for current track and lesson
+  const [activeTrackIndex, setActiveTrackIndex] = useState(1); // Default to Japanese (for now) or change to 0 for English
+  const [activeLessonIndex, setActiveLessonIndex] = useState(0);
+  const [activeSentenceIndex, setActiveSentenceIndex] = useState(0);
+
+  const currentTrack = curriculum.tracks[activeTrackIndex];
+  const currentLesson = currentTrack.lessons[activeLessonIndex];
+  const currentSentence = currentLesson.sentences[activeSentenceIndex];
   const [score, setScore] = useState<number | null>(null);
 
   const handleListen = () => {
     setScore(null);
-    listen();
+    // Determine language based on track ID
+    // Safe lookup in case lang property is missing (defensive)
+    const lang = currentTrack && 'lang' in currentTrack ? (currentTrack as any).lang : (currentTrack?.id?.includes('japanese') ? 'ja-JP' : 'en-US');
+    listen(lang);
   };
 
   const handleScore = () => {
@@ -35,7 +44,12 @@ function App() {
 
   return (
     <div className="min-h-screen bg-slate-50 font-sans pb-20">
-      <Navigation />
+      <Navigation onSelectTrack={(index) => {
+        setActiveTrackIndex(index);
+        setActiveLessonIndex(0);
+        setActiveSentenceIndex(0);
+        setScore(null);
+      }} />
 
       <main className="pt-20 px-4 max-w-7xl mx-auto space-y-8">
 
@@ -59,7 +73,7 @@ function App() {
           {/* 2. Controls */}
           <div className="grid grid-cols-2 gap-4">
             <button
-              onClick={() => speak(currentSentence.original, 'ja-JP')}
+              onClick={() => speak(currentSentence.original, 'lang' in currentTrack ? (currentTrack as any).lang : 'en-US')}
               className="p-4 bg-white border border-slate-200 rounded-xl hover:bg-slate-50 transition flex flex-col items-center justify-center space-y-2 shadow-sm"
             >
               <span className="text-2xl">🔊</span>
@@ -74,6 +88,33 @@ function App() {
             >
               <span className="text-2xl">🎤</span>
               <span className="font-medium text-slate-700">{isListening ? 'Listening...' : 'Speak'}</span>
+            </button>
+          </div>
+
+          {/* New: Sentence Navigation Controls */}
+          <div className="flex justify-between items-center px-2">
+            <button
+              onClick={() => {
+                setScore(null);
+                setActiveSentenceIndex(prev => Math.max(0, prev - 1));
+              }}
+              disabled={activeSentenceIndex === 0}
+              className="text-slate-500 hover:text-slate-800 disabled:opacity-30 disabled:hover:text-slate-500 font-medium flex items-center gap-1 transition"
+            >
+              ← Previous
+            </button>
+            <span className="text-xs text-slate-400 font-mono">
+              {activeSentenceIndex + 1} / {currentLesson.sentences.length}
+            </span>
+            <button
+              onClick={() => {
+                setScore(null);
+                setActiveSentenceIndex(prev => Math.min(currentLesson.sentences.length - 1, prev + 1));
+              }}
+              disabled={activeSentenceIndex === currentLesson.sentences.length - 1}
+              className="text-slate-500 hover:text-slate-800 disabled:opacity-30 disabled:hover:text-slate-500 font-medium flex items-center gap-1 transition"
+            >
+              Next →
             </button>
           </div>
 
@@ -128,6 +169,13 @@ function App() {
                 ⚠️ {aiError}
               </div>
             )}
+
+            {/* Mic Error */}
+            {micError && (
+              <div className="p-4 bg-orange-50 rounded-lg border border-orange-100 text-sm text-orange-600">
+                🎤 {micError}
+              </div>
+            )}
           </div>
 
         </div>
@@ -141,15 +189,26 @@ function App() {
                 key={track.id}
                 title={track.title}
                 description={`${track.lessons.length} Lessons Available`}
-                header={<div className={`w-full h-full min-h-[6rem] rounded-xl ${i === 0 ? 'bg-blue-100' : 'bg-orange-100'}`} />}
-                className={i === 0 ? "md:col-span-2" : "md:col-span-1"}
+                header={<div className={`w-full h-full min-h-[6rem] rounded-xl bg-gradient-to-br ${i === 0 ? 'from-green-100 to-green-50' :
+                  i === 1 ? 'from-blue-100 to-blue-50' :
+                    i === 2 ? 'from-orange-100 to-orange-50' :
+                      'from-purple-100 to-purple-50'
+                  } cursor-pointer hover:opacity-80 transition`}
+                  onClick={() => {
+                    setActiveTrackIndex(i);
+                    setActiveLessonIndex(0);
+                    setActiveSentenceIndex(0);
+                    setScore(null);
+                  }}
+                />}
+                className={i === 0 || i === 3 ? "md:col-span-1" : "md:col-span-1"}
               />
             ))}
           </BentoGrid>
         </section>
 
-      </main>
-    </div>
+      </main >
+    </div >
   );
 }
 

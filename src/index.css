@@ -4,6 +4,16 @@
 
 @layer base {
   body {
-    @apply bg-slate-50 text-slate-900;
+    @apply antialiased;
+    background: radial-gradient(circle at top left, #1a1a2e, #16213e, #0f3460);
+    min-height: 100vh;
+    color: #e9ecef;
+  }
+}
+
+@layer components {
+  .glass {
+    @apply bg-white/5 backdrop-blur-md border border-white/10 rounded-[2rem];
+    transition: all 0.3s ease;
   }
 }

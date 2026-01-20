@@ -48,3 +48,47 @@ const levenshtein = (a: string, b: string): number => {
 
     return matrix[b.length][a.length];
 };
+
+export interface WordFeedback {
+    word: string;
+    isCorrect: boolean;
+    levenshteinDistance?: number;
+}
+
+/**
+ * Compares original sentence with recognized transcript word by word.
+ * Returns an array of word feedback objects.
+ */
+export const compareWords = (original: string, recognized: string): WordFeedback[] => {
+    // Basic cleaning: remove punctuation and lowercase
+    const clean = (str: string) => str.toLowerCase().replace(/[.,!?;:]/g, "").trim();
+
+    const originalWords = original.split(/\s+/);
+    const recognizedWords = clean(recognized).split(/\s+/);
+
+    return originalWords.map(originalWord => {
+        const cleanedOriginal = clean(originalWord);
+        if (!cleanedOriginal) return { word: originalWord, isCorrect: true };
+
+        // Simple check: exists in recognized list with reasonable similarity
+        // We look for the best match in the recognized words to handle word order slightly better
+        let isCorrect = false;
+        let minDistance = Infinity;
+
+        for (const recognizedWord of recognizedWords) {
+            const distance = levenshtein(cleanedOriginal, recognizedWord);
+            if (distance <= Math.max(1, Math.floor(cleanedOriginal.length * 0.3))) { // 30% error margin
+                isCorrect = true;
+                minDistance = Math.min(minDistance, distance);
+                break;
+            }
+            minDistance = Math.min(minDistance, distance);
+        }
+
+        return {
+            word: originalWord,
+            isCorrect: isCorrect,
+            levenshteinDistance: minDistance === Infinity ? -1 : minDistance
+        };
+    });
+};

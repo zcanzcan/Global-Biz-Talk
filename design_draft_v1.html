@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Global Biz Talk - Design Draft</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background: radial-gradient(circle at top left, #1a1a2e, #16213e, #0f3460);
+            min-height: 100vh;
+            color: #e9ecef;
+        }
+        .glass {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 24px;
+            transition: all 0.3s ease;
+        }
+        .glass:hover {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            transform: translateY(-4px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+        .neon-text {
+            text-shadow: 0 0 10px rgba(78, 205, 196, 0.5);
+        }
+        .accent-gradient {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+        }
+        .furi { font-size: 0.7em; color: #a0aec0; }
+    </style>
+</head>
+<body class="p-6 md:p-12">
+    <div class="max-w-6xl mx-auto">
+        <!-- Header -->
+        <header class="mb-12 flex justify-between items-center">
+            <div>
+                <h1 class="text-4xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-blue-400 to-purple-500 neon-text">
+                    Global Biz Talk
+                </h1>
+                <p class="text-gray-400 mt-2">비즈니스 생존을 위한 최고의 AI 학습 파트너</p>
+            </div>
+            <div class="glass px-4 py-2 flex items-center space-x-3">
+                <div class="w-3 h-3 bg-green-400 rounded-full animate-pulse"></div>
+                <span class="text-sm font-medium">AI Systems Online</span>
+            </div>
+        </header>
+
+        <!-- Bento Grid Layout -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            
+            <!-- Main Sentence Card -->
+            <div class="md:col-span-2 glass p-8 flex flex-col justify-between min-h-[300px] relative overflow-hidden">
+                <div class="absolute top-0 right-0 p-4 opacity-10">
+                    <svg width="120" height="120" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-1-13h2v6h-2zm0 8h2v2h-2z"/></svg>
+                </div>
+                <div>
+                    <span class="text-xs font-bold uppercase tracking-widest text-blue-400 mb-4 block">Today's Practice</span>
+                    <h2 class="text-3xl font-semibold mb-2">Could you please clarify that point?</h2>
+                    <p class="text-xl text-gray-400">그 부분을 조금 더 명확하게 설명해 주시겠어요?</p>
+                    <div class="mt-4 inline-block bg-blue-500/20 text-blue-300 px-3 py-1 rounded-full text-sm font-mono border border-blue-500/30">
+                        쿠쥬 플리즈 클래러파이 댓 포인트?
+                    </div>
+                </div>
+                <div class="mt-8 flex space-x-4">
+                    <button class="accent-gradient text-white px-6 py-3 rounded-xl font-bold flex items-center shadow-lg hover:opacity-90 transition">
+                        <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11a7 7 0 01-7 7m0 0a7 7 0 01-7-7m7 7v4m0 0H8m4 0h4m-4-8a3 3 0 01-3-3V5a3 3 0 116 0v6a3 3 0 01-3 3z"></path></svg>
+                        따라 읽기
+                    </button>
+                    <button class="glass px-6 py-3 rounded-xl font-bold hover:bg-white/5 transition">
+                        원어민 발음 듣기
+                    </button>
+                </div>
+            </div>
+
+            <!-- AI Score Card -->
+            <div class="glass p-8 flex flex-col items-center justify-center text-center">
+                <span class="text-xs font-bold uppercase tracking-widest text-purple-400 mb-6 underline decoration-purple-500/50 underline-offset-4">Pronunciation Accuracy</span>
+                <div class="relative w-32 h-32 mb-6">
+                    <svg class="w-full h-full transform -rotate-90">
+                        <circle cx="64" cy="64" r="58" stroke="currentColor" stroke-width="8" fill="transparent" class="text-white/10" />
+                        <circle cx="64" cy="64" r="58" stroke="currentColor" stroke-width="8" fill="transparent" stroke-dasharray="364.4" stroke-dashoffset="54.6" class="text-purple-500 transition-all duration-1000 shadow-glow" />
+                    </svg>
+                    <div class="absolute inset-0 flex items-center justify-center">
+                        <span class="text-4xl font-bold">85%</span>
+                    </div>
+                </div>
+                <p class="text-green-400 font-medium">Great Job!</p>
+                <p class="text-xs text-gray-500 mt-2 font-mono">"Clarify" 발음이 조금 뭉개졌어요.</p>
+            </div>
+
+            <!-- Japanese Track Card -->
+            <div class="glass p-8 relative group cursor-pointer hover:scale-[1.02]">
+                <div class="flex justify-between items-start mb-6">
+                    <span class="bg-red-500/20 text-red-300 text-[10px] px-2 py-1 rounded font-bold">BUSINESS JAPANESE</span>
+                    <span class="text-gray-500 text-xs">JP-LV2</span>
+                </div>
+                <div class="mb-4">
+                    <ruby class="text-2xl font-medium">
+                        ご確認<rt class="furi">かくにん</rt>
+                    </ruby>
+                    <ruby class="text-2xl font-medium ml-2">
+                        お願<rt class="furi">ねが</rt>いします
+                    </ruby>
+                </div>
+                <p class="text-sm text-gray-400">확인 부탁드립니다.</p>
+                <p class="mt-4 text-xs font-mono text-blue-300">고카쿠닌 오네가이시마스</p>
+            </div>
+
+            <!-- Cost Guard Card -->
+            <div class="glass p-8 bg-gradient-to-br from-red-500/10 to-transparent border-red-500/20">
+                <div class="flex items-center space-x-2 mb-6">
+                    <svg class="w-5 h-5 text-red-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
+                    <span class="text-xs font-bold uppercase tracking-widest text-red-400">Safety Guard</span>
+                </div>
+                <div class="mb-4">
+                    <div class="flex justify-between text-xs mb-2">
+                        <span>Gemini API Limit (Daily)</span>
+                        <span class="text-red-400 font-bold">82%</span>
+                    </div>
+                    <div class="w-full bg-white/5 h-2 rounded-full overflow-hidden">
+                        <div class="bg-red-500 h-full w-[82%] shadow-[0_0_15px_rgba(239,68,68,0.5)]"></div>
+                    </div>
+                </div>
+                <p class="text-[10px] text-gray-500 leading-tight">
+                    무료 할당량의 80%에 도달했습니다. <br>추가 사용 시 명시적 승인이 필요합니다.
+                </p>
+                <button class="mt-4 w-full py-2 bg-red-500/20 hover:bg-red-500/30 text-red-300 text-xs rounded-lg border border-red-500/30 transition">
+                    승인 후 한도 확장
+                </button>
+            </div>
+
+            <!-- Quick Navigation -->
+            <div class="glass p-8 flex flex-col justify-between">
+                <div>
+                    <h3 class="font-bold text-lg mb-4">Quick Tracks</h3>
+                    <ul class="space-y-3 text-sm text-gray-400">
+                        <li class="flex items-center hover:text-white transition cursor-pointer">
+                            <span class="w-2 h-2 bg-blue-400 rounded-full mr-3"></span> 비즈니스 이메일
+                        </li>
+                        <li class="flex items-center hover:text-white transition cursor-pointer">
+                            <span class="w-2 h-2 bg-purple-400 rounded-full mr-3"></span> 컨퍼런스 콜 실전
+                        </li>
+                        <li class="flex items-center hover:text-white transition cursor-pointer">
+                            <span class="w-2 h-2 bg-green-400 rounded-full mr-3"></span> 일본어 경어 기초
+                        </li>
+                    </ul>
+                </div>
+                <div class="mt-6 pt-6 border-t border-white/5 flex items-center">
+                    <div class="w-10 h-10 rounded-full bg-gradient-to-tr from-orange-400 to-red-500 mr-3"></div>
+                    <div>
+                        <p class="text-xs font-bold text-white">직장인 A님</p>
+                        <p class="text-[10px] text-gray-500">연속 학습 12일차</p>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</body>
+</html>

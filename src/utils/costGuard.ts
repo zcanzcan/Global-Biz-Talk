@@ -20,14 +20,21 @@ export const checkApiLimit = (): boolean => {
     return current < DAILY_LIMIT;
 };
 
+export const isHardStopped = (): boolean => {
+    checkReset();
+    const current = parseInt(localStorage.getItem(API_LIMIT_KEY) || '0', 10);
+    return current >= DAILY_LIMIT;
+};
+
 export const incrementApiCount = (): void => {
     checkReset();
     const current = parseInt(localStorage.getItem(API_LIMIT_KEY) || '0', 10);
     localStorage.setItem(API_LIMIT_KEY, (current + 1).toString());
 };
 
-export const getApiUsage = (): { current: number; limit: number } => {
+export const getApiUsage = (): { current: number; limit: number; percentage: number } => {
     checkReset();
     const current = parseInt(localStorage.getItem(API_LIMIT_KEY) || '0', 10);
-    return { current, limit: DAILY_LIMIT };
+    const percentage = (current / DAILY_LIMIT) * 100;
+    return { current, limit: DAILY_LIMIT, percentage };
 };
